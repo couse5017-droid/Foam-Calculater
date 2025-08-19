@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foam Density Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0078d7">
+<link rel="apple-touch-icon" href="icons/icon-512.png">
+
+   
+   <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #1abc9c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --gray: #95a5a6;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 3;
+
+           
+        }
+        
+        
+        .container {
+            width: 480% auto;
+            max-width: 700px auto;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+    
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        header h1 {
+            font-weight: 700;
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
+        
+        .developer-name {
+            font-weight: 700;
+            font-size: 20px;
+            color: #3fd8d8;
+            margin-top: 5px;
+        }
+        
+        .whatsapp-contact {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #25D366;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .whatsapp-contact i {
+            font-size: 18px;
+        }
+        
+        .app-content {
+            display: flex;
+            flex: 1;
+        }
+        
+        .login-section, .calculator-section, .admin-dashboard {
+            flex: 1;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
+        }
+        
+        .panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            width: 100%;
+        }
+        
+        .panel-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 15px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .btn-success:hover {
+            background: #27ae60;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+        }
+        
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background: #16a085;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-group .btn {
+            flex: 1;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .calculator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calculator-title {
+            font-size: 22px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .calculator-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .input-row {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .input-group {
+            flex: 1;
+        }
+        
+        .result-container {
+            text-align: center;
+            padding: 25px 0;
+            margin: 15px 0;
+        }
+        
+        .result-label {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+        
+        .result-value {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .history-section {
+            flex: 1;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 15px;
+        }
+        
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .history-title {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .history-actions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            font-size: 14px;
+        }
+        
+        .history-table th {
+            background: var(--primary);
+            color: white;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        
+        .history-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .history-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .history-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .action-cell {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .action-btn {
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            border: none;
+        }
+        
+        .delete-btn {
+            background: #ffebee;
+            color: var(--danger);
+        }
+        
+        .export-btn {
+            background: #e8f5e9;
+            color: var(--success);
+            padding: 6px 10px;
+            font-size: 14px;
+        }
+        
+        .no-history {
+            text-align: center;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .license-info {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .admin-login-btn {
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .admin-login-btn button {
+            background: transparent;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 14px;
+        }
+        
+        .locked-section {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+        }
+        
+        .locked-icon {
+            font-size: 48px;
+            color: var(--danger);
+            margin-bottom: 15px;
+        }
+        
+        .locked-message {
+            font-size: 16px;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .input-examples {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .admin-title {
+            font-size: 24px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .admin-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin: 20px 0;
+        }
+        
+        .admin-table th {
+            background: var(--dark);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        .admin-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .admin-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+        }
+        
+        .no-requests {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+        }
+        
+        .manual-license-section {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .license-result {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .whatsapp-notification {
+            background: #25D366;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: var(--success);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 15px;
+            }
+            
+            header h1 {
+                font-size: 22px;
+            }
+            
+            .developer-name {
+                font-size: 18px;
+            }
+            
+            .whatsapp-contact {
+                position: static;
+                margin-top: 10px;
+                width: fit-content;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .calculator-title {
+                font-size: 20px;
+            }
+            
+            .result-value {
+                font-size: 36px;
+            }
+            
+            .history-actions {
+                flex-direction: column;
+            }
+            
+            .admin-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FOAM DENSITY CALCULATOR</h1>
+            <div class="developer-name">BY Muhammad Zakariya</div>
+            <a href="https://wa.me/+923473882932" class="whatsapp-contact" target="_blank">
+                <i class="fab fa-whatsapp"></i> Contact Admin
+            </a>
+        </header>
+        
+        <div class="app-content">
+            <!-- User Login Section -->
+            <section id="loginSection" class="login-section">
+                <div class="panel">
+                    <h2 class="panel-title">Device Registration</h2>
+                    
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" class="form-control" placeholder="Enter your name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" class="form-control" placeholder="Enter your mobile number">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Device ID</label>
+                        <div class="info-box">
+                            <div id="deviceIdDisplay">Generating Device ID...</div>
+                        </div>
+                    </div>
+                    
+                    <button id="sendActivation" class="btn btn-accent">
+                        <i class="fas fa-paper-plane"></i> Send Activation Request
+                    </button>
+                    
+                    <div id="whatsappNotification" class="whatsapp-notification hidden">
+                        Request sent! <a id="whatsappLink" target="_blank">Click here</a> to notify admin
+                    </div>
+                    
+                    <div id="activationSection" class="hidden">
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="licenseKey">License Key</label>
+                            <input type="text" id="licenseKey" class="form-control" placeholder="Enter license key received from admin">
+                        </div>
+                        
+                        <div class="btn-group">
+                            <button id="activateBtn" class="btn btn-success">
+                                <i class="fas fa-key"></i> Activate
+                            </button>
+                            <button id="checkActivation" class="btn btn-warning">
+                                <i class="fas fa-sync"></i> Check
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="activationStatus" class="info-box hidden"></div>
+                    
+                    <div class="admin-login-btn">
+                        <button id="adminLoginBtn">Admin Login</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Calculator Section -->
+            <section id="calculatorSection" class="hidden">
+                <div class="calculator-header">
+                    <h2 class="calculator-title">Foam Density Calculator</h2>
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <div>
+                            <div id="userNameDisplay">User</div>
+                            <small id="deviceIdShort">Device ID: ...</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="calculator-card">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="dimensions">Foam Dimensions</label>
+                            <input type="text" id="dimensions" class="form-control" placeholder="e.g., 22x22x4IN or 72*39*35mm">
+                            <div class="input-examples">Examples: 22x22x4IN, 72*39*35mm, 24x24x5in</div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="cores">Number of Cores</label>
+                            <input type="number" id="cores" class="form-control" placeholder="Enter number of cores" min="1" value="1">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="weight">Weight (Kg)</label>
+                            <input type="number" id="weight" class="form-control" placeholder="Enter weight in kg" min="0.1" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <button id="calculateBtn" class="btn btn-accent">
+                        <i class="fas fa-calculator"></i> Calculate Density
+                    </button>
+                    
+                    <div id="resultContainer" class="result-container">
+                        <div  class="result-label">Foam Density</div> 
+                        <div class="result-value" id="densityResult"></div>
+                        <div class="license-info">Device Activated - Ready for Offline Use</div>
+                    </div>
+                
+                <div class="history-section">
+                    <div class="history-header">
+                        <h3 class="history-title">Calculation History</h3>
+                        <div class="history-actions">
+                            <button id="exportBtn" class="btn btn-success export-btn">
+                                <i class="fas fa-file-export"></i> Export
+                            </button>
+                            <button id="deleteAllBtn" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Delete All
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Dimensions</th>
+                                    <th>Cores</th>
+                                    <th>Weight</th>
+                                    <th>Density</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <tr>
+                                    <td colspan="6" class="no-history">No calculation history available</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Admin Dashboard -->
+            <section id="adminDashboard" class="admin-dashboard hidden">
+                <div class="admin-header">
+                    <h2 class="admin-title">License Management</h2>
+                    <button id="logoutBtn" class="btn btn-danger">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                
+                <div class="admin-card">
+                    <h3>Pending Activation Requests</h3>
+                    
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Device ID</th>
+                                <th>Username</th>
+                                <th>Mobile</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody">
+                            <tr>
+                                <td colspan="5" class="no-requests">No pending activation requests</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="admin-card">
+                    <h3>Active Users</h3>
+                    
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Device ID</th>
+                                <th>Username</th>
+                                <th>Mobile</th>
+                                <th>Activated On</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="5" class="no-requests">No active users found</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="admin-card">
+                    <h3>Manual License Generation</h3>
+                    
+                    <div class="form-group">
+                        <label for="deviceIdInput">Device ID</label>
+                        <input type="text" id="deviceIdInput" class="form-control" placeholder="Enter Device ID">
+                    </div>
+                    
+                    <button id="generateLicenseBtn" class="btn btn-success">
+                        <i class="fas fa-key"></i> Generate License Key
+                    </button>
+                    
+                    <div id="licenseResult" class="license-result hidden">
+                        <strong>License Key Generated:</strong>
+                        <div id="licenseKeyDisplay" style="margin: 10px 0; font-size: 18px; font-weight: bold;"></div>
+                        <small>Provide this key to the user for activation</small>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            © 2025 Developed By Muhummad Zakariya | 03473882932
+        </footer>
+    </div>
+    
+    <div id="notification" class="notification hidden"></div>
+
+    <script>
+        // Constants and Config
+        const SECRET_KEY = "FOAM_SECRET_mr0348316";
+        const ADMIN_PHONE = "923473882932";
+        const ADMIN_USERNAME = "Muhummad Zakariya";
+        const ADMIN_PASSWORD = "mr0348316";
+        
+        // DOM Elements
+        const loginSection = document.getElementById('loginSection');
+        const calculatorSection = document.getElementById('calculatorSection');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const deviceIdDisplay = document.getElementById('deviceIdDisplay');
+        const sendActivationBtn = document.getElementById('sendActivation');
+        const activationSection = document.getElementById('activationSection');
+        const licenseKeyInput = document.getElementById('licenseKey');
+        const activateBtn = document.getElementById('activateBtn');
+        const checkActivationBtn = document.getElementById('checkActivation');
+        const activationStatus = document.getElementById('activationStatus');
+        const userNameInput = document.getElementById('username');
+        const mobileInput = document.getElementById('mobile');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        const userAvatar = document.getElementById('userAvatar');
+        const deviceIdShort = document.getElementById('deviceIdShort');
+        const dimensionsInput = document.getElementById('dimensions');
+        const coresInput = document.getElementById('cores');
+        const weightInput = document.getElementById('weight');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resultContainer = document.getElementById('resultContainer');
+        const densityResult = document.getElementById('densityResult');
+        const historyTableBody = document.getElementById('historyTableBody');
+        const exportBtn = document.getElementById('exportBtn');
+        const deleteAllBtn = document.getElementById('deleteAllBtn');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const requestsTableBody = document.getElementById('requestsTableBody');
+        const usersTableBody = document.getElementById('usersTableBody');
+        const deviceIdInput = document.getElementById('deviceIdInput');
+        const generateLicenseBtn = document.getElementById('generateLicenseBtn');
+        const licenseKeyDisplay = document.getElementById('licenseKeyDisplay');
+        const licenseResult = document.getElementById('licenseResult');
+        const whatsappNotification = document.getElementById('whatsappNotification');
+        const whatsappLink = document.getElementById('whatsappLink');
+        const notification = document.getElementById('notification');
+        
+        // State variables
+        let deviceId = "";
+        let currentUser = null;
+        let calculationHistory = [];
+        let activationRequests = [];
+        let activeUsers = [];
+        
+        // Initialize application
+        function initApp() {
+            // Generate or retrieve device ID
+            deviceId = localStorage.getItem('deviceId');
+            if (!deviceId) {
+                deviceId = generateDeviceId();
+                localStorage.setItem('deviceId', deviceId);
+            }
+            deviceIdDisplay.textContent = deviceId;
+            
+            // Check if already activated
+            const licenseKey = localStorage.getItem('licenseKey');
+            const username = localStorage.getItem('username');
+            const mobile = localStorage.getItem('mobile');
+            
+            if (licenseKey && username && mobile) {
+                if (validateLicenseKey(licenseKey)) {
+                    activateCalculator(username, mobile);
+                    return;
+                } else {
+                    // Clear invalid activation
+                    localStorage.removeItem('licenseKey');
+                    localStorage.removeItem('username');
+                    localStorage.removeItem('mobile');
+                    showActivationStatus("Previous activation invalid. Please register again.", "error");
+                }
+            }
+            
+            // Load calculation history
+            loadHistory();
+            
+            // Load activation requests and active users
+            activationRequests = JSON.parse(localStorage.getItem('activationRequests') || "[]");
+            activeUsers = JSON.parse(localStorage.getItem('activeUsers') || "[]");
+            
+            // Load user data if exists
+            if (username) userNameInput.value = username;
+            if (mobile) mobileInput.value = mobile;
+        }
+        
+        // Generate a unique device ID
+        function generateDeviceId() {
+            const timestamp = Date.now().toString(36);
+            const randomPart = Math.random().toString(36).substr(2, 6);
+            return `DEV-${timestamp}-${randomPart}`.toUpperCase();
+        }
+        
+        // Validate license key
+        function validateLicenseKey(key) {
+            const expectedKey = btoa(deviceId + SECRET_KEY);
+            return key === expectedKey;
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Send activation request
+        function sendActivationRequest() {
+            const username = userNameInput.value.trim();
+            const mobile = mobileInput.value.trim();
+            
+            if (!username || !mobile) {
+                showNotification("Please enter both username and mobile number", "error");
+                return;
+            }
+            
+            if (!/^\d{10,15}$/.test(mobile)) {
+                showNotification("Please enter a valid mobile number", "error");
+                return;
+            }
+            
+            // Save user info
+            localStorage.setItem('username', username);
+            localStorage.setItem('mobile', mobile);
+            
+            // Create request object
+            const request = {
+                deviceId,
+                username,
+                mobile,
+                timestamp: new Date().toISOString(),
+                status: "pending"
+            };
+            
+            // Save request to localStorage
+            const requests = JSON.parse(localStorage.getItem('activationRequests') || "[]");
+            requests.push(request);
+            localStorage.setItem('activationRequests', JSON.stringify(requests));
+            
+            // Show WhatsApp notification
+            const whatsappUrl = `https://wa.me/${ADMIN_PHONE}?text=Activation%20Request%0AName:%20${encodeURIComponent(username)}%0AMobile:%20${mobile}%0ADeviceID:%20${deviceId}`;
+            whatsappLink.href = whatsappUrl;
+            whatsappNotification.classList.remove('hidden');
+            
+            // Show license input section
+            activationSection.classList.remove('hidden');
+            showActivationStatus("Admin has been notified. Please enter license key when approved.", "info");
+        }
+        
+        // Check activation status
+        function checkActivationStatus() {
+            const approvedUsers = JSON.parse(localStorage.getItem('activeUsers') || "[]");
+            const user = approvedUsers.find(u => u.deviceId === deviceId);
+            
+            if(user) {
+                licenseKeyInput.value = user.licenseKey;
+                showNotification("Your account is approved! Activate now.", "success");
+            } else {
+                showNotification("Still pending approval", "warning");
+            }
+        }
+        
+        // Activate device with license key
+        function activateDevice() {
+            const licenseKey = licenseKeyInput.value.trim();
+            const username = localStorage.getItem('username');
+            const mobile = localStorage.getItem('mobile');
+            
+            if (!licenseKey) {
+                showActivationStatus("Please enter a license key", "error");
+                return;
+            }
+            
+            // Check both offline and approved keys
+            const expectedKey = btoa(deviceId + SECRET_KEY);
+            const approvedUsers = JSON.parse(localStorage.getItem('activeUsers') || "[]");
+            const isKeyValid = licenseKey === expectedKey || 
+                              approvedUsers.some(user => user.licenseKey === licenseKey);
+            
+            if (isKeyValid) {
+                localStorage.setItem('licenseKey', licenseKey);
+                activateCalculator(username, mobile);
+                showActivationStatus("Activation successful!", "success");
+            } else {
+                showActivationStatus("Invalid license key. Please check and try again.", "error");
+            }
+        }
+        
+        // Activate calculator and show main interface
+        function activateCalculator(username, mobile) {
+            currentUser = { username, mobile, deviceId };
+            
+            // Update UI
+            userNameDisplay.textContent = username;
+            userAvatar.textContent = username.charAt(0).toUpperCase();
+            deviceIdShort.textContent = `Device ID: ${deviceId.substr(0, 8)}...`;
+            
+            // Switch to calculator view
+            loginSection.classList.add('hidden');
+            calculatorSection.classList.remove('hidden');
+            
+            // Load calculation history
+            loadHistory();
+        }
+        
+        // Show activation status message
+        function showActivationStatus(message, type) {
+            activationStatus.textContent = message;
+            activationStatus.className = "info-box";
+            
+            switch(type) {
+                case "error":
+                    activationStatus.style.backgroundColor = "#ffebee";
+                    activationStatus.style.color = "#c62828";
+                    break;
+                case "success":
+                    activationStatus.style.backgroundColor = "#e8f5e9";
+                    activationStatus.style.color = "#2e7d32";
+                    break;
+                case "warning":
+                    activationStatus.style.backgroundColor = "#fff8e1";
+                    activationStatus.style.color = "#f57f17";
+                    break;
+                default:
+                    activationStatus.style.backgroundColor = "#e3f2fd";
+                    activationStatus.style.color = "#1565c0";
+            }
+            
+            activationStatus.classList.remove('hidden');
+        }
+        
+        // Calculate foam density with mixed units
+        function calculateDensity() {
+            const dimensions = dimensionsInput.value.trim();
+            const cores = parseInt(coresInput.value) || 1;
+            const weight = parseFloat(weightInput.value);
+            
+            if (!dimensions || !weight) {
+                alert("Please enter dimensions and weight");
+                return;
+            }
+            
+            // Parse dimensions with mixed units
+            const { length, width, height, unit } = parseDimensions(dimensions);
+            
+            if (!length || !width || !height) {
+                alert("Invalid dimensions format. Use LxWxH or L*W*H with optional unit (mm or in)");
+                return;
+            }
+            
+            let lenInch = length;
+            let widInch = width;
+            let heiInch = height;
+            
+            // Convert all dimensions if unit is mm
+            if (unit === "mm") {
+                lenInch = length 
+                widInch = width 
+                heiInch = height / 25.4;
+            }
+            
+            // Calculate volume in cubic inches
+            const volume = lenInch * widInch * heiInch * cores;
+            
+            // Calculate density (kg/m³) = (weight / volume) * 61023
+            const density = (weight / volume) * 61023.7;
+            
+            // Display result
+            densityResult.textContent = density.toFixed(2);
+            resultContainer.classList.remove('hidden');
+            
+            // Save to history
+            saveToHistory(dimensions, cores, weight, density.toFixed(2));
+        }
+        
+        // Parse dimensions input with mixed units
+        function parseDimensions(input) {
+            // Check for unit (mm or in)
+            let unit = "in"; // default to inches
+            let cleanInput = input;
+            
+            if (input.toLowerCase().includes("mm")) {
+                unit = "mm";
+                cleanInput = input.replace(/mm/gi, "");
+            } else if (input.toLowerCase().includes("in")) {
+                unit = "in";
+                cleanInput = input.replace(/in/gi, "");
+            }
+            
+            // Split by either x or *
+            const separator = cleanInput.includes("x") ? "x" : (cleanInput.includes("*") ? "*" : "x");
+            const parts = cleanInput.split(separator).map(part => parseFloat(part));
+            
+            if (parts.length !== 3 || parts.some(isNaN)) {
+                return { length: null, width: null, height: null, unit };
+            }
+            
+            return {
+                length: parts[0],
+                width: parts[1],
+                height: parts[2],
+                unit
+            };
+        }
+        
+        // Save calculation to history
+        function saveToHistory(dimensions, cores, weight, density) {
+            const historyItem = {
+                id: Date.now(),
+                date: new Date().toLocaleString(),
+                dimensions,
+                cores,
+                weight,
+                density
+            };
+            
+            // Load existing history
+            calculationHistory = JSON.parse(localStorage.getItem(`history_${deviceId}`) || "[]");
+            
+            // Add new item
+            calculationHistory.unshift(historyItem);
+            
+            // Keep only last 30 days of history
+            const now = Date.now();
+            calculationHistory = calculationHistory.filter(item => {
+                return (now - item.id) <= 30 * 24 * 60 * 60 * 1000;
+            });
+            
+            // Save to localStorage
+            localStorage.setItem(`history_${deviceId}`, JSON.stringify(calculationHistory));
+            
+            // Refresh history display
+            loadHistory();
+        }
+        
+        // Load calculation history
+        function loadHistory() {
+            calculationHistory = JSON.parse(localStorage.getItem(`history_${deviceId}`) || []);
+            historyTableBody.innerHTML = "";
+            
+            if (calculationHistory.length === 0) {
+                historyTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="no-history">No calculation history available</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            calculationHistory.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.date}</td>
+                    <td>${item.dimensions}</td>
+                    <td>${item.cores}</td>
+                    <td>${item.weight}</td>
+                    <td>${item.density}</td>
+                    <td class="action-cell">
+                        <button class="action-btn delete-btn" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                historyTableBody.appendChild(row);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-id');
+                    deleteHistoryItem(id);
+                });
+            });
+        }
+        
+        // Delete a history item
+        function deleteHistoryItem(id) {
+            calculationHistory = calculationHistory.filter(item => item.id != id);
+            localStorage.setItem(`history_${deviceId}`, JSON.stringify(calculationHistory));
+            loadHistory();
+        }
+        
+        // Delete all history
+        function deleteAllHistory() {
+            if (!confirm("Are you sure you want to delete all calculation history?")) return;
+            
+            calculationHistory = [];
+            localStorage.removeItem(`history_${deviceId}`);
+            loadHistory();
+        }
+        
+        // Export history to CSV
+        function exportToCSV() {
+            if (calculationHistory.length === 0) {
+                alert("No history to export");
+                return;
+            }
+            
+            let csv = "Date,Dimensions,Cores,Weight (Kg),Density\n";
+            
+            calculationHistory.forEach(item => {
+                csv += `"${item.date}","${item.dimensions}",${item.cores},${item.weight},${item.density}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `foam-density-history-${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+        
+        // Admin login
+        function loginAdmin() {
+            const username = prompt("Enter Admin Username:");
+            const password = prompt("Enter Admin Password:");
+            
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                // Save login state
+                localStorage.setItem('adminLoggedIn', 'true');
+                
+                // Show admin dashboard
+                loginSection.classList.add('hidden');
+                calculatorSection.classList.add('hidden');
+                adminDashboard.classList.remove('hidden');
+                
+                // Load admin data
+                loadAdminData();
+            } else {
+                showNotification("Invalid username or password", "error");
+            }
+        }
+        
+        // Logout admin
+        function logoutAdmin() {
+            localStorage.removeItem('adminLoggedIn');
+            adminDashboard.classList.add('hidden');
+            loginSection.classList.remove('hidden');
+        }
+        
+        // Load admin data
+        function loadAdminData() {
+            // Load activation requests from localStorage
+            activationRequests = JSON.parse(localStorage.getItem('activationRequests') || []);
+            activeUsers = JSON.parse(localStorage.getItem('activeUsers') || []);
+            
+            // Render activation requests
+            requestsTableBody.innerHTML = "";
+            
+            if (activationRequests.length === 0) {
+                requestsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="no-requests">No pending activation requests</td>
+                    </tr>
+                `;
+            } else {
+                activationRequests.forEach(request => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${request.deviceId}</td>
+                        <td>${request.username}</td>
+                        <td>${request.mobile}</td>
+                        <td>${new Date(request.timestamp).toLocaleDateString()}</td>
+                        <td class="action-cell">
+                            <button class="action-btn approve-btn" data-device="${request.deviceId}">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="action-btn whatsapp-btn" 
+                                    data-device="${request.deviceId}" 
+                                    data-mobile="${request.mobile}">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                        </td>
+                    `;
+                    requestsTableBody.appendChild(row);
+                });
+            }
+            
+            // Render active users
+            usersTableBody.innerHTML = "";
+            
+            if (activeUsers.length === 0) {
+                usersTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="no-requests">No active users found</td>
+                    </tr>
+                `;
+            } else {
+                activeUsers.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.deviceId}</td>
+                        <td>${user.username}</td>
+                        <td>${user.mobile}</td>
+                        <td>${new Date(user.activatedAt).toLocaleDateString()}</td>
+                        <td class="action-cell">
+                            <button class="action-btn revoke-btn" data-device="${user.deviceId}">
+                                <i class="fas fa-ban"></i> Revoke
+                            </button>
+                        </td>
+                    `;
+                    usersTableBody.appendChild(row);
+                });
+            }
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('.approve-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const deviceId = btn.getAttribute('data-device');
+                    approveRequest(deviceId);
+                });
+            });
+            
+            document.querySelectorAll('.whatsapp-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const deviceId = btn.getAttribute('data-device');
+                    const mobile = btn.getAttribute('data-mobile');
+                    const licenseKey = btoa(deviceId + SECRET_KEY);
+                    
+                    window.open(
+                        `https://wa.me/${mobile}?text=Your%20Foam%20Calculator%20License%20Key:%0A${licenseKey}`,
+                        '_blank'
+                    );
+                });
+            });
+            
+            document.querySelectorAll('.revoke-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const deviceId = btn.getAttribute('data-device');
+                    revokeLicense(deviceId);
+                });
+            });
+        }
+        
+        // Approve activation request
+        function approveRequest(deviceId) {
+            const requestIndex = activationRequests.findIndex(req => req.deviceId === deviceId);
+            if (requestIndex !== -1) {
+                const request = activationRequests[requestIndex];
+                const licenseKey = btoa(deviceId + SECRET_KEY);
+                
+                // Add to active users
+                activeUsers.push({
+                    deviceId,
+                    username: request.username,
+                    mobile: request.mobile,
+                    licenseKey,
+                    activatedAt: new Date().toISOString()
+                });
+                
+                // Remove from requests
+                activationRequests.splice(requestIndex, 1);
+                
+                // Save to localStorage
+                localStorage.setItem('activationRequests', JSON.stringify(activationRequests));
+                localStorage.setItem('activeUsers', JSON.stringify(activeUsers));
+                
+                // Show license key
+                licenseKeyDisplay.textContent = licenseKey;
+                licenseResult.classList.remove('hidden');
+                
+                showNotification(`User ${request.username} activated!`, "success");
+                loadAdminData();
+            }
+        }
+        
+        // Revoke license
+        function revokeLicense(deviceId) {
+            if (confirm(`Are you sure you want to revoke the license for device: ${deviceId}?`)) {
+                const userIndex = activeUsers.findIndex(user => user.deviceId === deviceId);
+                if (userIndex !== -1) {
+                    activeUsers.splice(userIndex, 1);
+                    localStorage.setItem('activeUsers', JSON.stringify(activeUsers));
+                    loadAdminData();
+                    showNotification(`License revoked for device: ${deviceId}`, "success");
+                }
+            }
+        }
+        
+        // Generate manual license
+        function generateLicense() {
+            const deviceId = deviceIdInput.value.trim();
+            
+            if (!deviceId) {
+                showNotification("Please enter a Device ID", "error");
+                return;
+            }
+            
+            // Generate license key
+            const licenseKey = btoa(deviceId + SECRET_KEY);
+            
+            // Display result
+            licenseKeyDisplay.textContent = licenseKey;
+            licenseResult.classList.remove('hidden');
+            
+            showNotification("License key generated", "success");
+        }
+        
+        // Event Listeners
+        sendActivationBtn.addEventListener('click', sendActivationRequest);
+        checkActivationBtn.addEventListener('click', checkActivationStatus);
+        activateBtn.addEventListener('click', activateDevice);
+        calculateBtn.addEventListener('click', calculateDensity);
+        exportBtn.addEventListener('click', exportToCSV);
+        deleteAllBtn.addEventListener('click', deleteAllHistory);
+        adminLoginBtn.addEventListener('click', loginAdmin);
+        logoutBtn.addEventListener('click', logoutAdmin);
+        generateLicenseBtn.addEventListener('click', generateLicense);
+        
+        // Initialize the app
+        initApp();
+    </script>
+    <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(reg => console.log("✅ SW registered:", reg.scope))
+        .catch(err => console.log("❌ SW error:", err));
+    });
+  }
+</script>
+
+</body>
+
+</html>
